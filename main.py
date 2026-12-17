@@ -18,6 +18,10 @@ def validate(line: str) -> str:
         raise ValueError("entry must be a string")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise ValueError("entry must not contain control characters")
+    if line != line.strip():
+        raise ValueError("entry must not start or end with whitespace")
     if not line.strip():
         raise ValueError("entry must not be whitespace-only")
     if not 1 <= len(line) <= 140:
